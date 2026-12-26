@@ -1,28 +1,18 @@
-import React from "react";
 import Logo from "../assets/react.svg";
 
-function Header() {
+export default function Header() {
   return (
-    <header className="flex justify-between items-center h-20">
-      <a href="https://react.dev/learn">
-        <img src={Logo} alt="" className="w-16 h-16" />
+    <header className="flex h-16 items-center justify-between gap-3 text-sm">
+      <a href="#top" aria-label="Back to top" className="inline-flex items-center gap-2 font-bold">
+        <img src={Logo} alt="" className="h-8 w-8" />
+        <span className="hidden sm:inline">Tailwind playground</span>
       </a>
-      <nav className="flex items-center">
-        <a
-          href="#"
-          className="ml-8 bg-white px-4 py-2 rounded text-gray-900 flex items-center justify-center w-36 text-center hover:bg-zinc-600 hover:text-white transition duration-250 delay-100"
-        >
-          log in
-        </a>
-        <a
-          href="#"
-          className="ml-8 bg-gray-900 px-4 py-2 rounded text-blue-50 flex items-center justify-center w-36 text-center hover:bg-zinc-700 transition duration-250 delay-100"
-        >
-          sign up
+      <nav aria-label="Main" className="flex items-center gap-2 sm:gap-5">
+        <a className="px-2 py-3 hover:text-blue-700" href="#playground">Playground</a>
+        <a className="rounded-lg bg-slate-900 px-3 py-3 text-white hover:bg-slate-700" href="https://tailwindcss.com/docs">
+          Read docs ↗
         </a>
       </nav>
     </header>
   );
 }
-
-export default Header;

@@ -1,8 +1,5 @@
-# React + Vite
+# Tailwind CSS button playground
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Use the playground to compare 27 color, radius and padding combinations. The generated class list is selectable even when clipboard access is blocked. Reset restores the initial preview. The original local video is optional, with native playback controls and no autoplay.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Run `npm ci`, `npm run dev`, `npm run lint` and `npm run build`. The deployment base remains `/tailwindCSS-get-start/`. The asset path is bundled only when the original file exists.

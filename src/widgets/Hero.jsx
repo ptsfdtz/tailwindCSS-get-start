@@ -1,113 +1,87 @@
-import React, { useRef } from "react";
-import video from "../assets/TailwindCSS.mp4";
+import { useState } from "react";
+
+// Keep the original clip optional when checking out only the source files.
+const clips = import.meta.glob("../assets/TailwindCSS.mp4", {
+  query: "?url", import: "default", eager: true,
+});
+const clip = Object.values(clips)[0];
+const choices = {
+  Color: ["bg-blue-700", "bg-violet-700", "bg-emerald-700"],
+  Corners: ["rounded-none", "rounded-lg", "rounded-full"],
+  Spacing: ["p-2", "p-4", "p-6"],
+};
+const defaults = { Color: choices.Color[0], Corners: choices.Corners[1], Spacing: choices.Spacing[1] };
 
 export default function Hero() {
-  const videoRef = useRef(null);
+  const [styles, setStyles] = useState(defaults);
+  const [status, setStatus] = useState("");
+  const [unavailable, setUnavailable] = useState(false);
+  const className = [...Object.values(styles), "font-semibold", "text-white"].join(" ");
 
-  const playVideo = () => {
-    if (videoRef.current) {
-      videoRef.current.play();
+  async function copyClasses() {
+    try {
+      await navigator.clipboard.writeText(className);
+      setStatus("Classes copied.");
+    } catch {
+      setStatus("Select the class list above and copy it manually.");
     }
-  };
+  }
 
   return (
-    <div className="grid justify-items-center gap-8 pb-28 relative px-4">
-      <p className="text-4xl md:text-6xl font-black text-center leading-normal md:leading-normal">
-        Welcome to TailwindCSS
-      </p>
-
-      <p className="text-xl text-gray-700 md:w-1/2 text-center">
-        TailwindCSS is a highly customizable, low-level CSS framework that gives
-        you all the building blocks you need to build bespoke designs without
-        any annoying opinionated styles you have to fight to override.
-      </p>
-
-      <div className="flex gap-4">
-        <button className="rounded bg-gray-800 text-base text-white py-3 px-8 hover:bg-gray-700 transition">
-          <a href="https://tailwindcss.com/">Try it for free</a>
-        </button>
-        <button className="rounded bg-blue-500 text-base text-white py-3 px-8 hover:bg-blue-400 transition">
-          <a href="https://tailwindcss.com/docs/installation">Learn more</a>
-        </button>
-      </div>
-
-      <div className="absolute -z-10 w-[256px] h-[256px] -top-16 md:-top-28 md:-right-10">
-        <svg
-          width="256"
-          height="256"
-          viewBox="0 0 256 256"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-full"
-        >
-          <circle cx="128" cy="128" r="128" fill="url(#paint0_linear_0_22)" />
-          <defs>
-            <linearGradient
-              id="paint0_linear_0_22"
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="256"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="white" />
-              <stop offset="0.774" stopColor="#EAEAEA" />
-              <stop offset="1" stopColor="#DFDFDF" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <div className="relative grid justify-items-center">
-        <video
-          ref={videoRef}
-          src={video}
-          controls
-          className="w-[90%] md:w-[760px] h-auto object-cover object-top rounded-lg"
-        ></video>
-
-        <div
-          className="absolute bottom-[-5rem] bg-white rounded-full px-5 py-3 shadow-xl flex items-center cursor-pointer"
-          onClick={playVideo}
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="mr-2"
-          >
-            <circle cx="12" cy="12" r="11" stroke="#999" strokeWidth="2" />
-            <path d="M10 17L16 12L10 7V17Z" fill="#999" />
-          </svg>
-          <span className="text-gray-700 font-semibold">Watch video</span>
+    <>
+      <section className="mx-auto grid max-w-3xl justify-items-center gap-6 py-12 text-center sm:py-20">
+        <p className="text-sm font-semibold uppercase tracking-widest text-blue-700">React + Tailwind CSS</p>
+        <h1 className="text-4xl font-black tracking-tight sm:text-6xl">
+          Style a button,<br />one class at a time.
+        </h1>
+        <p className="max-w-xl text-lg leading-relaxed text-slate-600">
+          Change the color, corners and spacing. Watch the preview update and copy the classes into your own project.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3 text-base">
+          <a className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800" href="#playground">Try the controls ↓</a>
+          {clip && <a className="rounded-lg border px-5 py-3 hover:bg-slate-100" href="#watch">Watch video</a>}
         </div>
-      </div>
-      <svg
-        width="128"
-        height="128"
-        viewBox="0 0 128 128"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="absolute bottom-0 md:bottom-20 -left-10 -z-10"
-      >
-        <circle cx="64" cy="64" r="64" fill="url(#paint0_linear_0_23)" />
-        <defs>
-          <linearGradient
-            id="paint0_linear_0_23"
-            x1="0"
-            y1="0"
-            x2="0"
-            y2="128"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stop-color="white" />
-            <stop offset="0.774017" stop-color="#EAEAEA" />
-            <stop offset="1" stop-color="#DFDFDF" />
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
+      </section>
+      <section id="playground" aria-labelledby="controls-title" className="grid gap-5 rounded-3xl border border-slate-200 bg-white p-4 text-left shadow-sm sm:p-8 lg:grid-cols-2">
+        <div className="min-w-0">
+          <div className="flex items-center justify-between gap-5">
+            <h2 id="controls-title" className="text-xl font-bold">Button playground</h2>
+            <button className="p-2 font-semibold text-blue-700" type="button" onClick={() => { setStyles(defaults); setStatus(""); }}>Reset</button>
+          </div>
+          {Object.entries(choices).map(([label, values]) => (
+            <fieldset key={label} className="mt-5 min-w-0">
+              <legend className="mb-2 text-sm font-semibold text-slate-600">{label}</legend>
+              <div className="flex flex-wrap gap-2">
+                {values.map((value) => (
+                  <button key={value} type="button" aria-pressed={styles[label] === value}
+                    className="rounded-md border border-slate-200 px-3 py-2.5 font-mono text-xs hover:border-blue-500 aria-pressed:border-blue-700 aria-pressed:bg-blue-50 aria-pressed:text-blue-800"
+                    onClick={() => { setStyles({ ...styles, [label]: value }); setStatus(""); }}>
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+        </div>
+        <div className="flex min-w-0 flex-col">
+          <div className="grid min-h-48 flex-1 place-items-center rounded-2xl bg-slate-100">
+            <span id="preview" className={className}>Hello, Tailwind!</span>
+          </div>
+          <code className="my-4 block select-all break-words text-sm text-slate-700">{className}</code>
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            <button className="rounded-lg bg-slate-900 px-4 py-3 text-white" type="button" onClick={copyClasses}>Copy classes</button>
+            <span role="status">{status}</span>
+          </div>
+        </div>
+      </section>
+      {clip && (
+        <section id="watch" className="mx-auto mt-14 max-w-3xl">
+          <h2 className="mb-5 text-2xl font-semibold">Tailwind CSS walkthrough</h2>
+          {unavailable ? <p>Video unavailable. Try the playground above.</p> :
+            <video aria-label="Tailwind CSS walkthrough" controls playsInline preload="none" src={clip}
+              className="w-full rounded-xl bg-slate-100" onError={() => setUnavailable(true)} />}
+        </section>
+      )}
+    </>
   );
 }
